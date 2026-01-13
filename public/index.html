@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECOMMERCE | Premium E-Commerce</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Using FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="container nav-container">
+                <a href="#" class="brand-logo" onclick="app.router('home')">ECOMMERCE</a>
+                <div class="nav-links">
+                    <a href="#" onclick="app.router('home')" class="nav-link">Home</a>
+                    <a href="#" onclick="app.router('cart')" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i> Cart
+                        <span id="cart-count" class="badge">0</span>
+                    </a>
+                    <div id="auth-links" class="auth-links">
+                        <!-- Dynamic content: Login/Register or Logout/Profile -->
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="container main-content">
+
+            <!-- Home Page: Product Listing -->
+            <section id="home-page" class="page-section active">
+                <div class="hero">
+                    <h1>Discover Premium Quality</h1>
+                    <p>Curated products for a sophisticated lifestyle.</p>
+                </div>
+                <div id="product-list" class="product-grid">
+                    <!-- Products injected here -->
+                </div>
+            </section>
+
+            <!-- Product Details Page -->
+            <section id="product-details-page" class="page-section hidden">
+                <button onclick="app.router('home')" class="back-btn"><i class="fas fa-arrow-left"></i> Back to
+                    Products</button>
+                <div id="product-details-content" class="product-details-container">
+                    <!-- Details injected here -->
+                </div>
+            </section>
+
+            <!-- Cart Page -->
+            <section id="cart-page" class="page-section hidden">
+                <h2>Your Shopping Cart</h2>
+                <div id="cart-items" class="cart-list">
+                    <!-- Cart items injected here -->
+                </div>
+                <div class="cart-summary">
+                    <h3>Total: $<span id="cart-total">0.00</span></h3>
+                    <button id="checkout-btn" class="btn btn-primary btn-large" onclick="app.checkout()">Proceed to
+                        Checkout</button>
+                </div>
+            </section>
+
+            <!-- Login Page -->
+            <section id="login-page" class="page-section hidden">
+                <div class="auth-form-container">
+                    <h2>Welcome Back</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary full-width">Login</button>
+                    </form>
+                    <p class="auth-switch">Don't have an account? <a href="#"
+                            onclick="app.router('register')">Register</a></p>
+                </div>
+            </section>
+
+            <!-- Register Page -->
+            <section id="register-page" class="page-section hidden">
+                <div class="auth-form-container">
+                    <h2>Create Account</h2>
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="reg-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="reg-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="reg-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary full-width">Register</button>
+                    </form>
+                    <p class="auth-switch">Already have an account? <a href="#" onclick="app.router('login')">Login</a>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Order Success Page -->
+            <section id="order-success-page" class="page-section hidden">
+                <div class="success-message">
+                    <i class="fas fa-check-circle"></i>
+                    <h2>Order Placed Successfully!</h2>
+                    <p>Thank you for your purchase.</p>
+                    <button onclick="app.router('home')" class="btn btn-primary">Continue Shopping</button>
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>&copy; 2026 ECOMMERCE. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
